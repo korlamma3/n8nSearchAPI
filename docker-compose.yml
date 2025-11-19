@@ -1,0 +1,45 @@
+# Docker Compose 설정 파일
+version: '3.8'
+
+services:
+  # 통합 검색 API 서비스
+  search-api:
+    # Dockerfile에서 이미지 빌드
+    build:
+      context: .  # 현재 디렉토리에서 빌드
+      dockerfile: Dockerfile
+    
+    # 컨테이너 이름 설정
+    container_name: api-container
+    
+    # 포트 매핑: 외부포트:내부포트
+    ports:
+      - "8833:8000"  # 외부에서는 8833 포트로 접근, 내부에서는 8000 포트 사용
+    
+    # 볼륨 매핑: 현재 폴더와 컨테이너 내부 연결
+    volumes:
+      - .:/app  # 현재 디렉토리를 컨테이너의 /app 디렉토리에 마운트
+    
+    # 환경 변수 설정 (.env 파일 자동 로드)
+    env_file:
+      - .env
+    
+    # 재시작 정책: 항상 재시작
+    restart: always
+    
+    # 컨테이너가 정상 작동하는지 확인하는 헬스체크
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s      # 30초마다 체크
+      timeout: 10s       # 10초 내에 응답 없으면 실패
+      retries: 3         # 3번 재시도
+      start_period: 40s  # 시작 후 40초 대기
+    
+    # 추가 설정
+    networks:
+      - search-network
+
+# 네트워크 설정
+networks:
+  search-network:
+    driver: bridge

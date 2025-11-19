@@ -1,0 +1,65 @@
+# Python 가상환경 제외
+.venv/
+venv/
+env/
+ENV/
+
+# Python 캐시 파일들 제외
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 개발 도구 설정 파일들 제외
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git 관련 파일들 제외
+.git/
+.gitignore
+
+# 로그 파일들 제외
+*.log
+logs/
+
+# 임시 파일들 제외
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 테스트 결과 파일들 제외
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# 빌드 관련 파일들 제외
+build/
+dist/
+*.egg-info/
+
+# 설정 파일들 (민감한 정보가 있을 수 있으므로 주의)
+# .env 파일은 포함시켜야 하므로 주석 처리
+# .env
+
+# 문서 파일들 (선택적)
+README.md
+*.md
+
+# 백업 파일들
+*.bak
+*.backup
+
+# IDE 설정 파일들
+.vscode/
+.idea/
+
+# 운영체제 관련 파일들
+.DS_Store
+Thumbs.db
+desktop.ini

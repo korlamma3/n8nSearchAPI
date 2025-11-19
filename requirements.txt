@@ -1,0 +1,20 @@
+# FastAPI 웹 프레임워크
+fastapi==0.104.1
+
+# ASGI 서버 (FastAPI 실행용)
+uvicorn[standard]==0.24.0
+
+# HTTP 요청 라이브러리
+requests==2.31.0
+
+# 환경변수 관리
+python-dotenv==1.0.0
+
+# 데이터 검증 (FastAPI에서 사용)
+pydantic==2.4.2
+
+# HTML 파싱 (BeautifulSoup - 구글 검색에서 제거했지만 혹시 모를 경우를 대비)
+# beautifulsoup4==4.12.2
+
+# 구글 검색 라이브러리 (현재 사용하지 않지만 혹시 모를 경우를 대비)
+# googlesearch-python==1.2.3

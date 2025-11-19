@@ -23,11 +23,11 @@ RUN pip install --no-cache-dir \
 # 애플리케이션 코드 복사
 COPY . .
 
-# 포트 8000 노출 (내부 포트)
-EXPOSE 8000
+# Railway는 $PORT 환경변수를 동적으로 할당
+# EXPOSE는 문서화 목적 (Railway는 자동으로 포트 감지)
+EXPOSE $PORT
 
 # 애플리케이션 실행 명령어
-# --host 0.0.0.0: 모든 네트워크 인터페이스에서 접근 허용
-# --port 8000: 포트 8000에서 실행
-# --reload: 개발 모드 (운영 환경에서는 제거 권장)
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# --reload 제거 (운영 환경)
+# Railway의 $PORT 환경변수 사용
+CMD uvicorn app:app --host 0.0.0.0 --port $PORT
